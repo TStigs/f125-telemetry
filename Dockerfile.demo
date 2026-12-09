@@ -1,0 +1,43 @@
+# Public read-only demo image with curated F1 26 SQLite DB & .f1udp.gz broadcast baked in.
+# First build demo_bundle/ locally:
+#   python scripts/build_demo_pack.py
+# Then build & run:
+#   docker build -f Dockerfile.demo -t f1-telemetry-demo .
+#   docker run --rm -p 8000:8000 f1-telemetry-demo
+
+FROM node:22-alpine AS frontend-builder
+WORKDIR /build/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+FROM python:3.12-slim AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    F1_DEMO_MODE=1 \
+    F1_DISABLE_LISTENER=1 \
+    F1_RAW_CAPTURE_ENABLED=0 \
+    F1_ALLOW_DB_RESET=0 \
+    F1_TELEMETRY_DB_URL=sqlite:////data/db/f1_telemetry_v3.db \
+    F1_TELEMETRY_CAPTURES_DIR=/data/captures \
+    F1_DEMO_BROADCAST_CAPTURE=20261201T191310Z_11733584486199903040.f1udp.gz \
+    F1_DEMO_BROADCAST_SPEED=1.5 \
+    F1_FRONTEND_DIST_DIR=/app/frontend/dist
+
+WORKDIR /app
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY backend/ ./backend/
+COPY --from=frontend-builder /build/frontend/dist ./frontend/dist
+COPY demo_bundle/f1_telemetry_v3.db /data/db/f1_telemetry_v3.db
+COPY demo_bundle/captures/ /data/captures/
+
+EXPOSE 8000/tcp
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)" || exit 1
+
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

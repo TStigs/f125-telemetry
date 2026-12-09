@@ -1,0 +1,528 @@
+/* Safety Car / VSC / Formation / Local Yellow Banner */
+.sc-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.8rem 1.15rem;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-banner.full-sc,
+.sc-banner.vsc {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.22) 0%, rgba(245, 158, 11, 0.1) 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.75);
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.14);
+}
+
+.sc-banner.formation {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.18) 0%, rgba(14, 165, 233, 0.08) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+}
+
+.sc-banner.yellow-local {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  padding: 0.55rem 1rem;
+}
+
+.sc-banner-left,
+.sc-banner-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.sc-badge {
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.sc-badge.amber,
+.sc-badge.yellow {
+  background: #fbbf24;
+  color: #11131a;
+}
+
+.sc-badge.formation {
+  background: #38bdf8;
+  color: #0b1120;
+}
+
+.sc-delta-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.sc-delta-box.safe {
+  background: rgba(0, 255, 135, 0.16);
+  border: 1px solid rgba(0, 255, 135, 0.45);
+  color: var(--accent-green);
+}
+
+.sc-delta-box.danger {
+  background: rgba(255, 24, 1, 0.24);
+  border: 1px solid rgba(255, 59, 48, 0.7);
+  color: #ff6b62;
+}
+
+.sc-delta-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.sc-delta-value {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.sc-delta-warn {
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: #ff3b30;
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.sc-banner-detail {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.sc-cheap-pit-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 255, 135, 0.18);
+  color: var(--accent-green);
+  border: 1px solid rgba(0, 255, 135, 0.45);
+}
+
+.sc-rejoin-pill,
+.sc-meta-pill {
+  font-size: 0.8rem;
+  color: var(--text-main);
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Main Race Gaps & Pit-Exit Panel */
+.race-strategy-panel {
+  background: linear-gradient(180deg, rgba(20, 20, 30, 0.96) 0%, rgba(14, 14, 22, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.race-strategy-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.track-flag-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.track-flag-pill.green {
+  background: rgba(0, 255, 135, 0.15);
+  color: var(--accent-green);
+  border: 1px solid rgba(0, 255, 135, 0.4);
+}
+
+.track-flag-pill.sc,
+.track-flag-pill.yellow {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+}
+
+.track-flag-pill.formation {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.track-flag-pill.idle {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.rain-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+/* Pit Loss Stepper */
+.pit-loss-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 3px 5px 3px 9px;
+}
+
+.pit-loss-step-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pit-loss-step-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.pit-loss-value {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-main);
+}
+
+/* Race KPI Accents */
+.pitwall-kpi-card.drs-range {
+  border-color: rgba(0, 255, 135, 0.48);
+  background: rgba(0, 255, 135, 0.05);
+}
+
+.pitwall-kpi-card.clear-rejoin {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.kpi-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.race-kpi-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.race-pill,
+.rejoin-traffic-pill {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.race-pill.drs,
+.rejoin-traffic-pill.clear {
+  background: rgba(0, 255, 135, 0.16);
+  color: var(--accent-green);
+  border: 1px solid rgba(0, 255, 135, 0.42);
+}
+
+.race-pill.pressure,
+.rejoin-traffic-pill.traffic {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.rejoin-traffic-pill.tight {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.race-pill.penalty {
+  background: rgba(255, 24, 1, 0.2);
+  color: #ff7a70;
+  border: 1px solid rgba(255, 24, 1, 0.5);
+}
+
+.race-pill.window-open {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+}
+
+.neighbor-footnote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.kpi-footnote-sub {
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+.team-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tyre-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.64rem;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tyre-mini-badge.soft {
+  background: rgba(255, 24, 1, 0.22);
+  color: #ff6b62;
+  border: 1px solid rgba(255, 24, 1, 0.5);
+}
+
+.tyre-mini-badge.medium {
+  background: rgba(255, 230, 0, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(255, 230, 0, 0.5);
+}
+
+.tyre-mini-badge.hard {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.tyre-mini-badge.inter {
+  background: rgba(0, 225, 0, 0.16);
+  color: #4ade80;
+  border: 1px solid rgba(0, 225, 0, 0.45);
+}
+
+.tyre-mini-badge.wet {
+  background: rgba(0, 144, 255, 0.18);
+  color: #60a5fa;
+  border: 1px solid rgba(0, 144, 255, 0.45);
+}
+
+.tyre-mini-badge.unknown {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+}
+
+/* Timing Tower */
+.timing-tower-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.timing-tower-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.timing-tower-toggles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.timing-tower-table td,
+.timing-tower-table th {
+  padding: 0.48rem 0.65rem;
+}
+
+.tower-pos-cell {
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  width: 48px;
+}
+
+.tower-driver-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.tower-team-bar {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.tower-driver-name {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.tower-you-tag {
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 255, 135, 0.2);
+  color: var(--accent-green);
+}
+
+.tower-pen-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 24, 1, 0.2);
+  color: #ff7a70;
+}
+
+.tower-gap-cell,
+.tower-lap-cell,
+.tower-pits-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tower-gap-cell.gap-tight {
+  color: var(--accent-green);
+  font-weight: 800;
+}
+
+.tower-tyre-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tower-tyre-age {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tower-player-row {
+  background: rgba(0, 255, 135, 0.08);
+}
+
+.tower-player-row td {
+  border-top: 1px solid rgba(0, 255, 135, 0.28);
+  border-bottom: 1px solid rgba(0, 255, 135, 0.28);
+}
+
+.tower-retired-row {
+  opacity: 0.48;
+}
+
+.tower-divider-row td {
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 0.3rem;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* Inline Pit-Exit Rejoin Marker Row */
+.pit-exit-marker-row td {
+  padding: 0.45rem 0.7rem;
+  background: rgba(56, 189, 248, 0.09);
+  border-top: 1.5px dashed rgba(56, 189, 248, 0.65);
+  border-bottom: 1.5px dashed rgba(56, 189, 248, 0.65);
+}
+
+.pit-exit-marker-row.traffic td {
+  background: rgba(251, 191, 36, 0.1);
+  border-top-color: rgba(251, 191, 36, 0.72);
+  border-bottom-color: rgba(251, 191, 36, 0.72);
+}
+
+.pit-exit-marker-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+}
+
+.pit-exit-marker-tag {
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #38bdf8;
+  color: #09111f;
+}
+
+.pit-exit-marker-row.traffic .pit-exit-marker-tag {
+  background: #fbbf24;
+  color: #14120c;
+}
+
+.pit-exit-marker-pos {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-main);
+}
+
+.pit-exit-marker-detail {
+  color: var(--text-muted);
+  flex: 1;
+  min-width: 180px;
+}

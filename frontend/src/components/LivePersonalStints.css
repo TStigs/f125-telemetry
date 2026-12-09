@@ -1,0 +1,446 @@
+.pitwall-stints-panel {
+  background: linear-gradient(180deg, rgba(20, 20, 30, 0.96) 0%, rgba(14, 14, 22, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pitwall-stints-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pitwall-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.pitwall-title-group h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.pitwall-context-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.pitwall-context-pill.ps5 {
+  background: rgba(0, 255, 135, 0.16);
+  color: var(--accent-green);
+  border: 1px solid rgba(0, 255, 135, 0.45);
+}
+
+.pitwall-context-pill.replay {
+  background: rgba(0, 176, 255, 0.16);
+  color: var(--accent-blue);
+  border: 1px solid rgba(0, 176, 255, 0.45);
+}
+
+.pitwall-context-pill.idle {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.pitwall-session-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.pitwall-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.pit-status-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.pit-status-pill.on-track {
+  background: rgba(0, 255, 135, 0.12);
+  color: var(--accent-green);
+  border: 1px solid rgba(0, 255, 135, 0.35);
+}
+
+.pit-status-pill.pitting,
+.pit-status-pill.in-pit {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.wear-target-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 3px 4px 3px 9px;
+}
+
+.wear-target-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.wear-target-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wear-target-btn:hover {
+  color: var(--text-main);
+}
+
+.wear-target-btn.active {
+  background: rgba(255, 24, 1, 0.2);
+  color: #ff8c80;
+}
+
+.pitwall-empty {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+}
+
+/* KPI Grid */
+.pitwall-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+
+.pitwall-kpi-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.9rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pitwall-kpi-card.warn {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.05);
+}
+
+.pitwall-kpi-card.critical {
+  border-color: rgba(255, 24, 1, 0.55);
+  background: rgba(255, 24, 1, 0.08);
+}
+
+.kpi-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.kpi-compound-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2px;
+}
+
+.kpi-sub-strong {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.kpi-big-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.15;
+}
+
+.kpi-big-val small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.kpi-footnote {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* 4-Corner Tyre Wear Bars */
+.corner-wear-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.corner-wear-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.corner-wear-card.is-limiting {
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.corner-wear-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.corner-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.limiting-tag {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}
+
+.corner-pct {
+  font-size: 0.98rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.corner-pct.ok {
+  color: var(--accent-green);
+}
+
+.corner-pct.warn {
+  color: #fbbf24;
+}
+
+.corner-pct.critical {
+  color: #ff4d42;
+}
+
+.corner-bar-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.corner-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.corner-bar-fill.ok {
+  background: linear-gradient(90deg, #00c875, #00ff87);
+}
+
+.corner-bar-fill.warn {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.corner-bar-fill.critical {
+  background: linear-gradient(90deg, #dc2626, #ff3b30);
+}
+
+.corner-target-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.corner-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Personal Stint Sequence Bar */
+.personal-stint-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.timeline-sub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-sub-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.timeline-sub-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.personal-stint-track {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.stint-segment {
+  flex-basis: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-main);
+  transition: filter 0.15s ease, border-color 0.15s ease;
+}
+
+.stint-segment:hover {
+  filter: brightness(1.1);
+}
+
+.stint-segment.soft {
+  background: rgba(255, 24, 1, 0.18);
+  border-color: rgba(255, 24, 1, 0.45);
+}
+
+.stint-segment.medium {
+  background: rgba(255, 230, 0, 0.14);
+  border-color: rgba(255, 230, 0, 0.45);
+}
+
+.stint-segment.hard {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.stint-segment.inter {
+  background: rgba(0, 225, 0, 0.15);
+  border-color: rgba(0, 225, 0, 0.45);
+}
+
+.stint-segment.wet {
+  background: rgba(0, 144, 255, 0.16);
+  border-color: rgba(0, 144, 255, 0.45);
+}
+
+.stint-segment.selected {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.seg-compound {
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.seg-range {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Stint Lap Table */
+.pitwall-laps-table .cell-wear-strong {
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.pitwall-laps-table .cell-wear-delta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #fbbf24;
+}
+
+.pitwall-laps-table .cell-corner {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-muted);
+}
+
+.row-live-lap {
+  background: rgba(0, 255, 135, 0.06);
+}
+
+.lap-pit-tag {
+  margin-left: 5px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}

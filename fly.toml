@@ -1,0 +1,51 @@
+# Fly.io deployment config for the public read-only live demo (no local Docker required).
+#
+# One-time setup:
+#   brew install flyctl
+#   fly auth signup          # or: fly auth login
+#   python scripts/build_demo_pack.py --skip-evicted
+#   fly launch --copy-config --no-deploy --name <your-unique-app-name>
+#
+# Deploy (builds Dockerfile.demo on Fly's remote builder using your local demo_bundle/):
+#   fly deploy --remote-only
+
+app = "f1-telemetry-hub-demo"
+primary_region = "den"
+
+[build]
+  dockerfile = "Dockerfile.demo"
+
+[env]
+  F1_DEMO_MODE = "1"
+  F1_DISABLE_LISTENER = "1"
+  F1_RAW_CAPTURE_ENABLED = "0"
+  F1_ALLOW_DB_RESET = "0"
+  F1_DEMO_BROADCAST_CAPTURE = "20261201T191310Z_11733584486199903040.f1udp.gz"
+  F1_DEMO_BROADCAST_SPEED = "1.5"
+  F1_DEMO_BROADCAST_START_LAP = "2"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  # Suspend when idle to keep hosting cost minimal; fast-forward resumes right on Lap 2 (<1s)
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "connections"
+    hard_limit = 150
+    soft_limit = 100
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512

@@ -1,0 +1,245 @@
+.pw-bp-card {
+  gap: 0.36rem;
+}
+
+/* Live Bidirectional Delta Meter */
+.pw-bp-delta-strip {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 42px 1fr 44px;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pw-bp-delta-end {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.pw-bp-delta-end.good {
+  color: rgba(0, 255, 135, 0.75);
+}
+
+.pw-bp-delta-end.bad {
+  text-align: end;
+  color: rgba(255, 107, 107, 0.75);
+}
+
+.pw-bp-delta-track {
+  position: relative;
+  block-size: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: clip;
+}
+
+.pw-bp-delta-center {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  inline-size: 1.5px;
+  background: rgba(255, 255, 255, 0.4);
+  z-index: 2;
+}
+
+.pw-bp-delta-fill {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 999px;
+  transition: width 0.12s linear;
+}
+
+.pw-bp-delta-fill.faster {
+  background: linear-gradient(270deg, #00ff87, #38bdf8);
+}
+
+.pw-bp-delta-fill.slower {
+  background: linear-gradient(90deg, #fbbf24, #ff3b30);
+}
+
+/* Attack / Defend Rival Cards */
+.pw-bp-rivals {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.36rem;
+}
+
+.pw-bp-rival {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.22rem;
+  padding: 0.38rem 0.52rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-block-size: 0;
+}
+
+.pw-bp-rival.state-attack {
+  border-color: rgba(0, 255, 135, 0.45);
+  background: rgba(0, 255, 135, 0.06);
+}
+
+.pw-bp-rival.state-warn {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.06);
+}
+
+.pw-bp-rival.state-danger {
+  border-color: rgba(255, 59, 48, 0.52);
+  background: rgba(255, 59, 48, 0.09);
+}
+
+.pw-bp-rival-top {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-inline-size: 0;
+}
+
+.pw-bp-role {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pw-bp-who {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.78rem;
+}
+
+.pw-bp-name {
+  overflow: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pw-bp-tyre {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.pw-bp-gap {
+  font-family: var(--mono);
+  font-size: clamp(0.86rem, 4.5cqi, 1.12rem);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.pw-bp-empty {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.pw-bp-rival-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.pw-bp-rate {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.pw-bp-rate.good {
+  color: #00ff87;
+}
+
+.pw-bp-rate.bad {
+  color: #fca5a5;
+}
+
+.pw-bp-history {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.2rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.pw-bp-hist-lbl {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pw-bp-hist-times {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.pw-bp-sectors {
+  display: inline-flex;
+  gap: 0.22rem;
+}
+
+.pw-bp-sec {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.pw-bp-sec.purple {
+  background: rgba(176, 38, 255, 0.28);
+  color: #e9d5ff;
+}
+
+.pw-bp-sec.green {
+  background: rgba(0, 255, 135, 0.18);
+  color: #00ff87;
+}
+
+.pw-bp-sec.yellow {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde047;
+}
+
+.pw-bp-sec.live {
+  background: rgba(0, 176, 255, 0.2);
+  color: #7dd3fc;
+}
+
+/* Reveal 3-lap comparison strip when widget has vertical space */
+@container pw-widget (min-height: 255px) {
+  .pw-bp-history {
+    display: flex;
+  }
+}
+
+/* Side-by-side attack/defend cards when placed very wide */
+@container pw-widget (min-width: 560px) {
+  .pw-bp-rivals {
+    flex-direction: row;
+  }
+}

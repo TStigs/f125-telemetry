@@ -1,0 +1,22 @@
+services:
+  f1-telemetry:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: f1-telemetry-hub
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+      # Unicast UDP from PS5 / Xbox / PC (set "UDP Broadcast Mode: Off" in F1 25/26 settings)
+      - "20777:20777/udp"
+    environment:
+      - F1_UDP_HOST=0.0.0.0
+      - F1_UDP_PORT=20777
+      # Raw .f1udp.gz recording defaults OFF (~2 MB/race SQLite only). Toggle inside Connection Settings if desired.
+      - F1_RAW_CAPTURE_ENABLED=${F1_RAW_CAPTURE_ENABLED:-0}
+      # Optional: set to your host Mac/PC LAN IP (e.g. 192.168.1.42) so the in-app setup card displays it instead of Docker's 172.x bridge IP
+      - F1_DISPLAY_HOST_IP=${F1_DISPLAY_HOST_IP:-}
+      - F1_UDP_ALLOWED_SENDER_IP=${F1_UDP_ALLOWED_SENDER_IP:-}
+    volumes:
+      - ./data/db:/data/db
+      - ./data/captures:/data/captures

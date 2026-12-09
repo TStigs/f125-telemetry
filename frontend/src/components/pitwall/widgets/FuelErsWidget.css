@@ -1,0 +1,184 @@
+.pw-fe-card {
+  gap: 0.38rem;
+}
+
+.pw-fe-hero-grid {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.pw-fe-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.2rem;
+  padding: 0.42rem 0.54rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-inline-size: 0;
+}
+
+.pw-fe-panel.crit {
+  border-color: rgba(255, 59, 48, 0.52);
+  background: rgba(255, 59, 48, 0.08);
+}
+
+.pw-fe-panel.warn {
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.pw-fe-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.pw-fe-call {
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.pw-fe-call.ok {
+  background: rgba(0, 255, 135, 0.14);
+  color: #00ff87;
+}
+
+.pw-fe-call.warn {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde047;
+}
+
+.pw-fe-call.crit {
+  background: rgba(255, 59, 48, 0.24);
+  color: #ff8a80;
+}
+
+.pw-fe-net {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.pw-fe-net.pos {
+  color: #00ff87;
+}
+
+.pw-fe-net.neg {
+  color: #fbbf24;
+}
+
+.pw-fe-big {
+  font-family: var(--mono);
+  font-size: clamp(1.05rem, 6.8cqi, 1.65rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.pw-fe-panel.ok .pw-fe-big {
+  color: #00ff87;
+}
+
+.pw-fe-panel.warn .pw-fe-big {
+  color: #fde047;
+}
+
+.pw-fe-panel.crit .pw-fe-big {
+  color: #ff6b6b;
+}
+
+.pw-fe-segments {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2.5px;
+}
+
+.pw-fe-seg {
+  block-size: 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.pw-fe-seg.lit.ok {
+  background: linear-gradient(180deg, #38bdf8, #00ff87);
+}
+
+.pw-fe-seg.lit.warn {
+  background: #fbbf24;
+}
+
+.pw-fe-seg.lit.crit {
+  background: #ff3b30;
+}
+
+.pw-fe-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: clip;
+}
+
+.pw-fe-mix {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+/* Deploy & Harvest Per-Lap Quotas */
+.pw-fe-quotas {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.pw-fe-quota {
+  display: grid;
+  grid-template-columns: 52px 1fr 84px;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+}
+
+.pw-fe-q-lbl {
+  font-weight: 800;
+  color: var(--text-muted);
+  font-size: 0.6rem;
+}
+
+.pw-fe-q-val {
+  text-align: end;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+@container pw-widget (max-height: 155px) {
+  .pw-fe-quotas {
+    display: none;
+  }
+}
+
+@container pw-widget (max-width: 290px) {
+  .pw-fe-call,
+  .pw-fe-mix {
+    display: none;
+  }
+  .pw-fe-quota {
+    grid-template-columns: 44px 1fr 64px;
+  }
+}

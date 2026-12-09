@@ -1,0 +1,79 @@
+.demo-tour-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.44rem 1rem;
+  background: linear-gradient(90deg, rgba(225, 6, 0, 0.16), rgba(56, 189, 248, 0.12), rgba(176, 38, 255, 0.14));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.76rem;
+}
+
+.demo-tour-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #f8fafc;
+}
+
+.demo-tour-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: #00ff87;
+  box-shadow: 0 0 8px rgba(0, 255, 135, 0.85);
+}
+
+.demo-tour-sub {
+  color: #cbd5e1;
+  font-size: 0.72rem;
+}
+
+.demo-tour-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.demo-tour-links a,
+.demo-tour-cta {
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.24rem 0.58rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #e2e8f0;
+  background: rgba(10, 10, 15, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+}
+
+.demo-tour-links a:hover,
+.demo-tour-cta:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #ffffff;
+}
+
+.demo-tour-cta {
+  background: rgba(0, 255, 135, 0.16);
+  border-color: rgba(0, 255, 135, 0.48);
+  color: #00ff87;
+}
+
+.demo-tour-close {
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+}
+
+.demo-tour-close:hover {
+  color: #ffffff;
+}

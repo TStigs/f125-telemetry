@@ -1,0 +1,39 @@
+.live-pitwall-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Zero-scroll Fit-to-Screen mode using dynamic viewport height (iPad Safari safe) */
+.live-pitwall-shell.shell-fit-viewport {
+  block-size: calc(100dvh - 118px);
+  min-block-size: 540px;
+}
+
+.live-pitwall-shell.shell-fit-viewport.is-full-bleed {
+  block-size: calc(100dvh - 16px);
+  min-block-size: 480px;
+}
+
+.live-pitwall-shell.shell-scroll-viewport {
+  min-block-size: calc(100dvh - 130px);
+}
+
+.pw-inline-error {
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(255, 59, 48, 0.14);
+  border: 1px solid rgba(255, 59, 48, 0.35);
+  color: #ffb4ab;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 720px) {
+  .live-pitwall-shell.shell-fit-viewport,
+  .live-pitwall-shell.shell-fit-viewport.is-full-bleed {
+    block-size: auto;
+    min-block-size: 0;
+  }
+}

@@ -1,0 +1,43 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/dist-demo/
+frontend/dist-ssr/
+*.tsbuildinfo
+*.local
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Recorded telemetry databases & raw captures (keep private / out of Git)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+captures/
+archive/
+data/
+demo_bundle/
+
+# OS, editor & local tooling artifacts
+.DS_Store
+Thumbs.db
+.Rhistory
+.vscode/
+.idea/
+.agents/
+*.log

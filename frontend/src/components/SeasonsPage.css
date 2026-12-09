@@ -1,0 +1,102 @@
+.seasons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.season-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.3rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.season-card-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.season-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.season-events-section h3,
+.season-standings-section h3 {
+  margin: 0 0 0.7rem 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.season-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.season-event-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.season-event-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.event-round-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 24, 1, 0.16);
+  color: #ff6b5c;
+}
+
+.event-session-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.event-session-chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 176, 255, 0.14);
+  color: var(--accent-blue);
+  border: 1px solid rgba(0, 176, 255, 0.3);
+  text-decoration: none;
+}
+
+.event-session-chip:hover {
+  background: rgba(0, 176, 255, 0.24);
+}
+
+.event-empty-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.inline-link {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}

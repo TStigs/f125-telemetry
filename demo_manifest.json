@@ -1,0 +1,31 @@
+{
+  "broadcast_capture": "20261201T191310Z_11733584486199903040.f1udp.gz",
+  "broadcast_speed": 1.5,
+  "sessions": [
+    {
+      "label": "Losail Short Qualifying (F1 26)",
+      "files": ["20261201T031517Z_13012479067643094058.f1udp.gz"],
+      "include_raw_capture": false
+    },
+    {
+      "label": "Losail Race — 14L, P5→P2 Podium (F1 26)",
+      "files": ["20261201T032222Z_14119444027512120873.f1udp.gz"],
+      "include_raw_capture": true
+    },
+    {
+      "label": "Silverstone One-Shot Qualifying (F1 26)",
+      "files": ["20261201T190950Z_12184673605957867577.f1udp.gz"],
+      "include_raw_capture": false
+    },
+    {
+      "label": "Silverstone Race — 13L, P3→P4 Showcase Broadcast (F1 26)",
+      "files": ["20261201T191310Z_11733584486199903040.f1udp.gz"],
+      "include_raw_capture": true
+    },
+    {
+      "label": "Imola Race — 14/16L, 2-Stop Drama (F1 26)",
+      "files": ["20261201T195922Z_3953939392307480799.f1udp.gz"],
+      "include_raw_capture": true
+    }
+  ]
+}

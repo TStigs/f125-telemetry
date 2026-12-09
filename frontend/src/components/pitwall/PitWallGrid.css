@@ -1,0 +1,254 @@
+.pw-grid {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.pw-grid.mode-fit {
+  flex: 1 1 0;
+  block-size: 100%;
+  min-block-size: 460px;
+  overflow: clip;
+}
+
+.pw-grid.mode-scroll {
+  align-content: start;
+  padding-block-end: 1.5rem;
+}
+
+.pw-grid.is-gesturing {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Blueprint cell backdrop during Edit Mode */
+.pw-grid-blueprint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pw-grid-blueprint-cell {
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.012);
+}
+
+/* Drop / resize target ghost */
+.pw-grid-ghost {
+  z-index: 15;
+  border-radius: 12px;
+  border: 2px dashed #00b0ff;
+  background: rgba(0, 176, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.pw-grid-ghost.invalid {
+  border-color: #ff3b30;
+  background: rgba(255, 59, 48, 0.16);
+}
+
+.pw-ghost-badge {
+  background: rgba(10, 10, 15, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f3f4f6;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* Individual widget cell shell */
+.pw-widget-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: clip;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pw-widget-shell.shell-fit {
+  block-size: 100%;
+}
+
+.pw-widget-shell.shell-editing {
+  border-color: rgba(0, 176, 255, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 176, 255, 0.12);
+}
+
+.pw-widget-shell.shell-dragging {
+  opacity: 0.45;
+  z-index: 10;
+}
+
+/* Edit Mode Drag Bar */
+.pw-widget-edit-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.5rem;
+  background: linear-gradient(90deg, rgba(0, 176, 255, 0.16), rgba(18, 18, 26, 0.95));
+  border-bottom: 1px solid rgba(0, 176, 255, 0.24);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.pw-widget-edit-bar:active {
+  cursor: grabbing;
+}
+
+.pw-drag-grip {
+  color: #60a5fa;
+  font-size: 0.85rem;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.pw-edit-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+  white-space: nowrap;
+  overflow: clip;
+  text-overflow: ellipsis;
+}
+
+.pw-edit-dims {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-inline-start: auto;
+}
+
+.pw-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pw-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pw-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pw-edit-btn.danger:hover {
+  background: rgba(255, 59, 48, 0.25);
+  border-color: rgba(255, 59, 48, 0.5);
+  color: #ff6b6b;
+}
+
+/* Container-query body wrapper */
+.pw-widget-body {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  container: pw-widget / size;
+}
+
+.pw-widget-shell.shell-scroll .pw-widget-body {
+  container: pw-widget / inline-size;
+}
+
+/* Corner Resize Handle */
+.pw-resize-handle {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  inline-size: 28px;
+  block-size: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 5px;
+  border: none;
+  background: linear-gradient(135deg, transparent 48%, rgba(0, 176, 255, 0.28) 100%);
+  color: #7dd3fc;
+  cursor: nwse-resize;
+  touch-action: none;
+  z-index: 6;
+  border-bottom-right-radius: 11px;
+}
+
+.pw-resize-handle:hover {
+  background: linear-gradient(135deg, transparent 40%, rgba(0, 176, 255, 0.5) 100%);
+  color: #ffffff;
+}
+
+.pw-grid-empty {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: rgba(18, 18, 26, 0.75);
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 2rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pw-grid-empty p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* Narrow screen safety fallback when viewing a multi-column desktop layout on a phone */
+@media (max-width: 720px) {
+  .pw-grid.mode-fit {
+    block-size: auto;
+    min-block-size: 0;
+    overflow: visible;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+  }
+
+  .pw-grid.mode-fit .pw-widget-shell {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    min-block-size: 180px;
+  }
+
+  .pw-grid.mode-fit .pw-widget-body {
+    container: pw-widget / inline-size;
+  }
+}
