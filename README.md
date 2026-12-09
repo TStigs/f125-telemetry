@@ -9,6 +9,9 @@ Real-time **F1 25 & F1 26** UDP telemetry ingestion engine, customizable live Pi
 ![Telemetry Lab](docs/media/telemetry-lab.png)
 -->
 
+## Purpose
+This project's purpose is to source, clean, and analyze live telemetry data from a unique source, the F1 25 game. Currently, the project supports several live strategy suggestions and post-race analysis features. 
+
 ## Key Features
 
 - **Dual F1 25 / F1 26 Binary UDP Parser:** Custom `ctypes` packet structs with automatic format detection, including 2026 regulation telemetry (Active Aero zones/modes, Overtake Mode, manual Boost mode, 20 Hz MGU-K/ICE kW, 22/24-car grids) and struct-size unit tests.
