@@ -87,9 +87,9 @@ F1_DISPLAY_HOST_IP=192.168.1.42 docker compose up -d
 
 Open `http://localhost:8000` (or `http://<your-lan-ip>:8000` on a tablet/phone). In F1 25 / F1 26 set **UDP Broadcast Mode: `Off`** (unicast forwards cleanly through Docker Desktop NAT).
 
-### Deploying the Public Read-Only Demo (Static — $0 Forever, No Credit Card)
+### Deploying the Public Read-Only Demo
 
-Builds a self-contained static site into `frontend/dist-demo/` (with the looping Silverstone live replay, synced Strategy Advisor calls, Boost Optimizer, two-lap comparator, and What-If Strategy Simulator running entirely in the visitor's browser — zero backend traffic limits or surprise bills):
+Builds a self-contained static site into `frontend/dist-demo/` (with the looping Silverstone live replay, synced Strategy Advisor calls, Boost Optimizer, two-lap comparator, and What-If Strategy Simulator running entirely in the browser):
 
 ```bash
 # 1. Build demo_bundle/ if you haven't already
